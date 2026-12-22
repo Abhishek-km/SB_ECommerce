@@ -26,48 +26,48 @@ import javax.sql.DataSource;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    @Autowired
-    DataSource dataSource;
-
-    @Autowired
-    private AuthEntryPointJwt unauthorizedHandler;
-
-    @Bean
-    public AuthTokenFilter authenticationJwtTokenFilter() {
-        return new AuthTokenFilter();
-    }
-
-    @Bean
-    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(authorizeRequests ->
-                authorizeRequests.requestMatchers("/h2-console/**").permitAll()
-                        .requestMatchers("/signin").permitAll()
-                        .anyRequest().authenticated());
-        http.sessionManagement(
-                session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS)
-        );
-        http.exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler));
-        //http.httpBasic(withDefaults());
-        http.headers(headers -> headers
-                .frameOptions(frameOptions -> frameOptions
-                        .sameOrigin()
-                )
-        );
-        http.csrf(csrf -> csrf.disable());
-        http.addFilterBefore(authenticationJwtTokenFilter(),
-                UsernamePasswordAuthenticationFilter.class);
-
-
-        return http.build();
-    }
-
-    @Bean
-    public UserDetailsService userDetailsService(DataSource dataSource) {
-        return new JdbcUserDetailsManager(dataSource);
-    }
-
+//    @Autowired
+//    DataSource dataSource;
+//
+//    @Autowired
+//    private AuthEntryPointJwt unauthorizedHandler;
+//
+//    @Bean
+//    public AuthTokenFilter authenticationJwtTokenFilter() {
+//        return new AuthTokenFilter();
+//    }
+//
+//    @Bean
+//    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
+//        http.authorizeHttpRequests(authorizeRequests ->
+//                authorizeRequests.requestMatchers("/h2-console/**").permitAll()
+//                        .requestMatchers("/signin").permitAll()
+//                        .anyRequest().authenticated());
+//        http.sessionManagement(
+//                session ->
+//                        session.sessionCreationPolicy(
+//                                SessionCreationPolicy.STATELESS)
+//        );
+//        http.exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler));
+//        //http.httpBasic(withDefaults());
+//        http.headers(headers -> headers
+//                .frameOptions(frameOptions -> frameOptions
+//                        .sameOrigin()
+//                )
+//        );
+//        http.csrf(csrf -> csrf.disable());
+//        http.addFilterBefore(authenticationJwtTokenFilter(),
+//                UsernamePasswordAuthenticationFilter.class);
+//
+//
+//        return http.build();
+//    }
+//
+//    @Bean
+//    public UserDetailsService userDetailsService(DataSource dataSource) {
+//        return new JdbcUserDetailsManager(dataSource);
+//    }
+//
 //    @Bean
 //    public CommandLineRunner initData(UserDetailsService userDetailsService) {
 //        return args -> {
@@ -87,14 +87,14 @@ public class SecurityConfig {
 //            userDetailsManager.createUser(admin);
 //        };
 //    }
-
-    @Bean
-    public PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration builder) throws Exception {
-        return builder.getAuthenticationManager();
-    }
+//
+//    @Bean
+//    public PasswordEncoder passwordEncoder(){
+//        return new BCryptPasswordEncoder();
+//    }
+//
+//    @Bean
+//    public AuthenticationManager authenticationManager(AuthenticationConfiguration builder) throws Exception {
+//        return builder.getAuthenticationManager();
+//    }
 }
