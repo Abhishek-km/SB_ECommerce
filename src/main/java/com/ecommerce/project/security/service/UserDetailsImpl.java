@@ -43,7 +43,7 @@ public class UserDetailsImpl implements UserDetails {
                 .collect(Collectors.toList());
 
         return  new UserDetailsImpl(user.getUserId(),
-                user.getUserName(), user.getEmail(), user.getEmail(),authorities);
+                user.getUserName(), user.getEmail(), user.getPassword(),authorities);
     }
 
     @Override
