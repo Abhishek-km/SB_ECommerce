@@ -67,4 +67,7 @@ public class User {
     inverseJoinColumns = @JoinColumn(name = "address_id"))
     private List<Address> addresses = new ArrayList<>();
 
+    @OneToOne(mappedBy = "user", cascade = {CascadeType.MERGE, CascadeType.MERGE}, orphanRemoval = true)
+    private Cart cart;
+
 }
