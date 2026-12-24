@@ -295,6 +295,7 @@ public class CartServiceImpl implements CartService{
 //        existingCart.setTotalPrice(totalPrice);
 //        cartRepository.save(existingCart);
 //        return "Cart created/updated with the new items successfully";
+        return "";
     }
 
 }
